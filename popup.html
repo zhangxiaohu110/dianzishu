@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电子书提取器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📚 电子书提取器</h1>
+    </div>
+
+    <div class="content">
+      <div class="action-buttons">
+        <button id="extractBtn" class="btn btn-primary">
+          📖 提取章节
+        </button>
+        <button id="cleanBtn" class="btn btn-secondary">
+          🧹 清理广告
+        </button>
+      </div>
+
+      <div class="action-buttons">
+        <button id="extractAllBtn" class="btn btn-warning">
+          📚 批量提取全书
+        </button>
+      </div>
+
+      <div class="status-section">
+        <p id="statusText" class="status-text">准备就绪</p>
+      </div>
+
+      <div class="extracted-info" id="extractedInfo" style="display: none;">
+        <h3>📄 已提取内容</h3>
+        <p id="bookTitle" class="info-text"></p>
+        <p id="chapterTitle" class="info-text"></p>
+        <p id="contentLength" class="info-text"></p>
+        <button id="saveBtn" class="btn btn-success">
+          💾 保存文件
+        </button>
+      </div>
+
+      <div class="progress-section" id="progressSection" style="display: none;">
+        <h3>🔄 批量提取进度</h3>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressText" class="progress-text">正在准备...</p>
+        <div class="control-buttons">
+          <button id="pauseBtn" class="btn btn-warning" style="display: none;">
+            ⏸ 暂停
+          </button>
+          <button id="resumeBtn" class="btn btn-success" style="display: none;">
+            ▶ 继续
+          </button>
+          <button id="cancelBtn" class="btn btn-danger">
+            ⏹ 取消
+          </button>
+        </div>
+      </div>
+
+      <div class="directory-section" id="directorySection" style="display: none;">
+        <h3>📋 目录列表</h3>
+        <div id="directoryList" class="directory-list"></div>
+      </div>
+
+      <div class="settings-section">
+        <h3>⚙️ 阅读设置</h3>
+        <div class="setting-item">
+          <label for="fontSize">字体大小:</label>
+          <select id="fontSize">
+            <option value="small">小</option>
+            <option value="medium" selected>中</option>
+            <option value="large">大</option>
+            <option value="xlarge">特大</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <label for="theme">主题:</label>
+          <select id="theme">
+            <option value="light">白天</option>
+            <option value="dark">夜间</option>
+            <option value="eye">护眼</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>📦 下载设置</h3>
+        <div class="setting-item">
+          <label for="fileFormat">文件格式:</label>
+          <select id="fileFormat">
+            <option value="md" selected>Markdown (.md)</option>
+            <option value="txt">纯文本 (.txt)</option>
+            <option value="json">JSON (.json)</option>
+          </select>
+        </div>
+
+        <div class="setting-item">
+          <label for="downloadMode">下载模式:</label>
+          <select id="downloadMode">
+            <option value="single" selected>单文件（整书一个文件）</option>
+            <option value="multiple">多文件（每章一个文件）</option>
+          </select>
+        </div>
+
+        <div class="setting-item checkbox-item">
+          <label for="includeMeta">
+            <input type="checkbox" id="includeMeta" checked>
+            包含元信息（来源、时间等）
+          </label>
+        </div>
+
+        <div class="setting-hint">
+          💡 多文件模式会自动创建以书名为名的目录
+        </div>
+      </div>
+
+      <div class="tips-section">
+        <h3>💡 使用提示</h3>
+        <ul>
+          <li>支持Markdown、TXT、JSON三种格式</li>
+          <li>可选择是否包含元信息（来源、时间）</li>
+          <li>批量提取会自动识别目录并下载全书</li>
+          <li>支持暂停/继续，关闭弹窗不影响提取</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Version 1.1.0 | 支持多格式导出</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
